@@ -1,33 +1,44 @@
-# ERP de Obras
+# Construction ERP Portfolio Demo
 
-Demo de portfolio de una aplicación web para empresas de instalaciones eléctricas. Reúne presupuestos, costes y cobros por obra en un mismo lugar, y cruza albaranes con facturas de proveedor para detectar diferencias.
+A visual case study of a web app for electrical installation businesses. It brings budgets, costs, collections and supplier invoices into the same workflow so a team can review job margins and flag invoice discrepancies.
 
-**Tecnologías** · PHP 8.3, Laravel 13, Blade, SQLite, Vite, Tailwind CSS y PHPUnit.
+This public repository contains the walkthrough and four screenshots. All businesses, documents, figures and people shown in the demo data are fictional.
 
-## Recorrido de la demo
+## Application and workflow
 
-1. **Panel de operaciones.** Consulta la liquidez, los compromisos de pago y la evolución de ingresos y gastos en seis meses.
-2. **Centro Cultural Horizonte.** Abre la obra `DEMO-104`, revisa su presupuesto por partidas y sigue los materiales, las horas, los gastos fijos prorrateados y los cobros hasta el margen neto.
-3. **Facturas de proveedor.** Compara los estados de pago y localiza `FAC-DEMO-221`, que tiene una diferencia intencionada respecto a su albarán.
+**Stack of the application shown** · PHP 8.3, Laravel 13, Blade, SQLite, Vite, Tailwind CSS and PHPUnit.
 
-Las obras, clientes, proveedores, importes y documentos de las capturas son ficticios.
+```mermaid
+flowchart LR
+    Estimate["Itemised estimate"] --> Job["Job tracking"]
+    Costs["Materials, labour and allocated overheads"] --> Job
+    Collections["Customer collections"] --> Job
+    Job --> Margin["Net margin review"]
+    Delivery["Supplier delivery note"] --> Compare["Reconciliation"]
+    Invoice["Supplier invoice"] --> Compare
+    Compare --> Review["Discrepancy review"]
+```
 
-### Panel de operaciones
+## Explore the demo
 
-![Panel con indicadores de liquidez y gráficas de ingresos y gastos](docs/capturas/01-panel.jpg)
+Open this README in GitHub to follow the walkthrough in your browser.
 
-### Presupuesto por partidas
+1. Open the dashboard to see liquidity, outstanding payments and six months of activity.
+2. Follow job `DEMO-104` from its itemised estimate to recorded costs, collections and net margin.
+3. Find invoice `FAC-DEMO-221` and review the example mismatch against its delivery note.
 
-![Presupuesto del Centro Cultural Horizonte con sus tres partidas](docs/capturas/02-presupuesto.jpg)
+### Operations dashboard
 
-### Seguimiento de una obra
+![Operations dashboard showing liquidity and income and expenditure trends](docs/capturas/01-panel.jpg)
 
-![Ficha del Centro Cultural Horizonte con coste, margen y cobros](docs/capturas/03-obra.jpg)
+### Itemised estimate
 
-### Facturas de proveedor
+![Itemised estimate for the fictional Centro Cultural Horizonte job](docs/capturas/02-presupuesto.jpg)
 
-![Cinco facturas de ejemplo con sus estados, incluida una con descuadre](docs/capturas/04-facturas.jpg)
+### Job performance
 
-## Validación
+![Job view with costs, net margin and collections](docs/capturas/03-obra.jpg)
 
-La demo se ejecutó en local con una base de datos de ejemplo. Pasaron 13 pruebas que cubren el acceso por rol y flujos de edición de presupuestos, albaranes, proveedores y empleados.
+### Supplier invoices
+
+![Supplier invoice view with a flagged discrepancy](docs/capturas/04-facturas.jpg)
